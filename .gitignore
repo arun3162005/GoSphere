@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+.env
+gosphere_demo.db
+uploads/kyc/*
+!uploads/kyc/.gitkeep
+
+!uploads/kyc/demo-driving-license.pdf
+!uploads/kyc/demo-government-id.pdf
+
+!uploads/kyc/demo-arun-driving-license.pdf
+!uploads/kyc/demo-arun-government-id.pdf
+!uploads/kyc/demo-priya-driving-license.pdf
+!uploads/kyc/demo-priya-government-id.pdf
+!uploads/kyc/demo-kerala-operator-permit.pdf
+!uploads/kyc/demo-royal-operator-permit.pdf
+!uploads/kyc/demo-admin-government-id.pdf

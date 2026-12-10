@@ -1,0 +1,41 @@
+const API_BASE = "";
+const FALLBACK_IMG = "/assets/vehicles/1.svg";
+function formatINR(amount) { return "₹" + Number(amount || 0).toLocaleString("en-IN", {maximumFractionDigits: 0}); }
+function getToken() { return localStorage.getItem("gosphere_token"); }
+function getUser() { try { return JSON.parse(localStorage.getItem("gosphere_user") || "null"); } catch { return null; } }
+function setAuth(token, user) { localStorage.setItem("gosphere_token", token); localStorage.setItem("gosphere_user", JSON.stringify(user)); }
+function clearAuth() { localStorage.removeItem("gosphere_token"); localStorage.removeItem("gosphere_user"); }
+async function apiFetch(path, options = {}) {
+  const headers = {...(options.headers || {})}, token = getToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (!(options.body instanceof FormData) && options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+  const res = await fetch(API_BASE + path, {...options, headers});
+  const text = await res.text(); let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = {detail:text}; }
+  if (!res.ok) throw new Error(data?.detail || `Request failed (${res.status})`);
+  return data;
+}
+function getDashboardUrl(user) { return user?.role === "admin" ? "/admin-dashboard.html" : user?.role === "operator" ? "/operator-dashboard.html" : "/customer-dashboard.html"; }
+function renderAuthNav() {
+  const btn = document.getElementById("nav-auth-btn"); if (!btn) return;
+  const user = getUser(); btn.textContent = user ? `${user.full_name.split(" ")[0]} · Dashboard` : "Sign in / Create account";
+  btn.onclick = () => user ? location.assign(getDashboardUrl(user)) : openAuthModal();
+}
+function openAuthModal(mode="login") {
+  let modal = document.getElementById("gosphere-auth-modal");
+  if (!modal) { modal=document.createElement("div"); modal.id="gosphere-auth-modal"; modal.className="modal-backdrop"; document.body.append(modal); }
+  modal.innerHTML=`<div class="modal-card" style="max-width:440px"><div style="display:flex;justify-content:space-between"><h2>${mode === "login" ? "Welcome to GoSphere" : "Create your GoSphere account"}</h2><button class="btn btn-outline btn-sm" id="auth-close">Close</button></div><form id="auth-form" style="display:grid;gap:12px">${mode === "register" ? '<label>Full name<input class="input" name="full_name" required minlength="2"></label><label>Account type<select class="select" name="role"><option value="customer">Customer</option><option value="operator">Coach operator</option></select></label>' : ''}<label>Email<input class="input" type="email" name="email" required value="${mode === 'login' ? 'arun@gosphere.in' : ''}"></label><label>Password<input class="input" type="password" name="password" minlength="8" required value="${mode === 'login' ? 'Pass@123' : ''}"></label><div id="auth-error" style="color:var(--danger)"></div><button class="btn btn-primary">${mode === "login" ? "Sign in" : "Create account"}</button></form><p style="font-size:12px">${mode === "login" ? 'Demo accounts use Pass@123. <button id="auth-switch" class="text-link">Create an account</button>' : '<button id="auth-switch" class="text-link">Already registered? Sign in</button>'}</p></div>`;
+  modal.classList.add("open"); modal.querySelector("#auth-close").onclick=()=>modal.classList.remove("open"); modal.querySelector("#auth-switch").onclick=(e)=>{e.preventDefault();openAuthModal(mode === "login" ? "register" : "login");};
+  modal.querySelector("#auth-form").onsubmit=async e=>{e.preventDefault();const form=Object.fromEntries(new FormData(e.target));try{const res=await apiFetch(`/api/auth/${mode}`,{method:"POST",body:JSON.stringify(form)});setAuth(res.access_token,res.user);location.reload();}catch(err){modal.querySelector("#auth-error").textContent=err.message;}};
+}
+async function toggleWishlist(id,button) {
+  if(!getToken()) return openAuthModal();
+  try { const r=await apiFetch('/api/wishlists/toggle',{method:'POST',body:JSON.stringify({vehicle_id:Number(id)})}); button.textContent=r.wishlisted?'?':'?';button.setAttribute('aria-pressed',String(r.wishlisted)); }
+  catch(e){alert(e.message);}
+}
+function vehicleCardHTML(v) {
+  const rate=Number(v.daily_rate||0),kind=v.category==='tourist_bus'?'Operator Coach':(v.tier||'Standard');
+  const availability=v.availability===true?'Available for selected dates':v.availability===false?'Unavailable for selected dates':'Select dates to check availability';
+  return `<article class="card vehicle-card"><div class="vehicle-img-pad"><img src="${v.image_url||FALLBACK_IMG}" alt="${v.brand} ${v.model_name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"><div class="vehicle-badges"><span class="badge ${v.tier==='luxury'?'badge-luxury':'badge-standard'}">${kind}</span></div><button class="wishlist-heart" aria-label="Save ${v.brand} ${v.model_name}" onclick="toggleWishlist(${v.vehicle_id},this)">&#9825;</button></div><div class="vehicle-body"><div><small>${(v.category||'').replaceAll('_',' ')} &middot; ${v.home_city||''}</small><h3>${v.brand} ${v.model_name}</h3></div><div class="vehicle-specs"><span>${v.seats} seats</span><span>${v.fuel_type}</span><span>${v.transmission}</span><span>${v.free_km_per_day||250} free km/day</span></div><div class="vehicle-tariffs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:11px;color:var(--text-muted)"><span>Daily<br><b>${formatINR(rate)}</b>/day</span><span>Weekly &middot; 10% off<br><b>${formatINR(rate*.9)}</b>/day</span><span>14+ days &middot; 18% off<br><b>${formatINR(rate*.82)}</b>/day</span></div><div class="vehicle-footer"><span class="badge ${v.availability===false?'badge-danger':'badge-pine'} availability-pill">${availability}</span></div><div class="vehicle-footer"><div style="display:flex;gap:8px">${v.supports_360?`<a class="btn btn-outline btn-sm" href="/vehicle-detail.html?id=${v.vehicle_id}#360">360&#176; View</a>`:''}<a href="/vehicle-detail.html?id=${v.vehicle_id}" class="btn btn-primary btn-sm">Reserve Now</a></div></div></div></article>`;
+}
+renderAuthNav();

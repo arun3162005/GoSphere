@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Details &amp; Lease Quote — GoSphere</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css" />
+  <link rel="stylesheet" href="/css/gosphere.css" />
+  <style>
+    .detail-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; padding: 32px 0; align-items: start; }
+    .hero-gallery { border-radius: 16px; overflow: hidden; background: var(--bg-muted); height: 380px; position: relative; }
+    .hero-gallery img { width: 100%; height: 100%; object-fit: cover; }
+    .quote-row { display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0; }
+    .quote-total { border-top: 1px solid var(--border-subtle); margin-top: 8px; padding-top: 10px; font-weight: 700; font-size: 17px; }
+    #panorama-box { width: 100%; height: 360px; border-radius: 12px; overflow: hidden; }
+    @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="brand-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        GoSphere
+      </a>
+      <nav class="nav-links">
+        <a href="/catalog.html">Fleet Catalog</a>
+        <a href="/catalog.html?tab=buses">Tourist Buses</a>
+      </nav>
+      <button id="nav-auth-btn" class="btn btn-primary btn-sm">Login / Dashboard</button>
+    </div>
+  </header>
+
+  <main class="container detail-grid">
+    <section>
+      <div class="hero-gallery">
+        <img id="v-image" src="" alt="Vehicle" onerror="this.onerror=null;this.src=FALLBACK_IMG;" />
+      </div>
+      <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;">
+        <button id="btn-open-360" class="btn btn-outline" style="display:none;">Launch 360° Cabin &amp; Turntable</button>
+        <button id="btn-wishlist" class="btn btn-outline">Save to Wishlist</button>
+      </div>
+
+      <div class="card" style="padding:22px;margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h1 id="v-title" style="font-size:28px;">Loading...</h1>
+          <span id="v-tier-badge" class="badge badge-standard">Standard</span>
+        </div>
+        <p id="v-subtitle" style="color:var(--text-secondary);margin:6px 0 16px;"></p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;font-size:13px;">
+          <div class="card" style="padding:12px;background:var(--bg-page);"><strong>Damage Cap</strong><div id="v-cap" class="price-tabular">₹5,000</div></div>
+          <div class="card" style="padding:12px;background:var(--bg-page);"><strong>Security Deposit</strong><div id="v-deposit" class="price-tabular">₹5,000</div></div>
+          <div class="card" style="padding:12px;background:var(--bg-page);"><strong>Odometer</strong><div id="v-odo" class="price-tabular">0 km</div></div>
+          <div class="card" style="padding:12px;background:var(--bg-page);"><strong>Next Service</strong><div id="v-service" class="price-tabular">0 km</div></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card" style="padding:22px;">
+      <h2 style="font-size:20px;margin-bottom:14px;">Instant Lease Quote (₹)</h2>
+      <form id="quote-form" style="display:grid;gap:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="font-size:12px;font-weight:600;">Start Date</label>
+            <input class="input" type="date" id="q-start" required />
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:600;">End Date</label>
+            <input class="input" type="date" id="q-end" required />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="font-size:12px;font-weight:600;">Drive Mode</label>
+            <select class="select" id="q-drive">
+              <option value="self_drive">Self-Drive</option>
+              <option value="chauffeur">Chauffeur (+₹800/d)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:600;">Pickup Mode</label>
+            <select class="select" id="q-pickup">
+              <option value="hub_pickup">Hub Pickup (₹0)</option>
+              <option value="doorstep_delivery">Doorstep (+₹350)</option>
+            </select>
+          </div>
+        </div>
+        <div id="q-address-wrap" style="display:none;">
+          <label style="font-size:12px;font-weight:600;">Delivery Address</label>
+          <input class="input" type="text" id="q-address" placeholder="Enter full delivery address" />
+        </div>
+        <div id="q-guard-alert" class="badge badge-danger" style="display:none;white-space:normal;border-radius:10px;padding:10px;"></div>
+        <div id="q-breakdown" style="background:var(--bg-page);padding:14px;border-radius:12px;display:none;"></div>
+        <button type="button" id="btn-proceed-book" class="btn btn-primary" disabled>Proceed to Terms &amp; Confirm</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- 360 Viewer Modal -->
+  <div id="modal-360" class="modal-backdrop">
+    <div class="modal-card" style="max-width:760px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>360° Cabin Panorama &amp; Exterior Turntable</h3>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('modal-360').classList.remove('open')">Close</button>
+      </div>
+      <div id="panorama-box"></div>
+      <div id="turntable-strip" style="display:flex;gap:10px;margin-top:12px;overflow-x:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Terms Gate Modal -->
+  <div id="modal-terms" class="modal-backdrop">
+    <div class="modal-card">
+      <h3>Pre-Lease Terms &amp; Insurance Perusal Gate</h3>
+      <div id="terms-scroll" style="height:200px;overflow-y:auto;border:1px solid var(--border-subtle);padding:14px;border-radius:10px;margin:12px 0;font-size:13px;color:var(--text-secondary);">
+        <p><strong>1. Damage Threshold Insurance:</strong> Standard tier lessee liability is capped at ₹5,000; Luxury tier is capped at ₹15,000. Chauffeur-driven leases carry ₹0 lessee damage liability.</p>
+        <p><strong>2. Concurrency &amp; Dates:</strong> Booking dates are locked atomically upon confirmation.</p>
+        <p><strong>3. Odometer &amp; Extra Km:</strong> Free allowance is 250 km/day; excess usage is billed at ₹12/km upon return handover.</p>
+        <p><strong>4. KYC Compliance:</strong> Self-drive requires an approved Driving License and Government ID. Chauffeur-led leases require an approved Government ID.</p>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:14px;">
+        <input type="checkbox" id="terms-checkbox" />
+        I have read and accept the GoSphere Lease Terms &amp; Insurance Cap.
+      </label>
+      <div id="booking-error" style="color:var(--danger);font-size:13px;margin-bottom:10px;display:none;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-outline" onclick="document.getElementById('modal-terms').classList.remove('open')">Cancel</button>
+        <button id="btn-confirm-booking" class="btn btn-primary" disabled>Confirm &amp; Lock Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div id="modal-invoice" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>Booking Confirmed — Itemized ₹ Invoice</h3>
+        <button class="btn btn-outline btn-sm" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <div id="invoice-body" style="font-size:14px;"></div>
+      <div style="margin-top:16px;text-align:right;">
+        <a href="/customer-dashboard.html" class="btn btn-primary">Go to My Bookings</a>
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="/js/api.js"></script>
+  <script src="/js/viewer360.js"></script>
+  <script src="/js/booking-flow.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" media="print" onload="this.media='all'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>(function(){setTimeout(function(){var tw=document.createElement('script');tw.src='https://cdn.tailwindcss.com';tw.async=true;document.head.appendChild(tw);var font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';document.head.appendChild(font);},0)})();</script></body>
+</html>

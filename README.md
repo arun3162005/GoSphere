@@ -10,7 +10,7 @@ GoSphere is a full-stack fleet leasing application for South India, built as the
 - **Customer portal:** separate Driving License and Government ID uploads, booking invoices, wishlist, and post-lease reviews.
 - **Admin portal:** KYC and operator-permit review, fleet/service interval dashboard, pickup/return handover, mileage settlement, damage liability cap, insurance balance, claim fee, and deposit refund.
 - **Coach operator portal:** permit-gated coach submission, 17–45 seat limits, admin approval, lease ledger, and 10% platform commission.
-- **Vehicle viewing:** local vehicle SVGs, local cabin panorama demo, Pannellum v2.5.7 when its CDN is reachable, plus an exterior turntable fallback.
+- **Vehicle viewing:** per-vehicle local WebP catalog photos in fleet cards and details, an autoplaying 36-photo homepage carousel, local cabin panorama demo, Pannellum v2.5.7 when its CDN is reachable, and an exterior turntable fallback.
 
 ## Architecture
 
@@ -23,6 +23,15 @@ GoSphere is a full-stack fleet leasing application for South India, built as the
 | Database | MySQL 8 / XAMPP MariaDB compatible, `gosphere_db`, InnoDB |
 
 The application has no external paid service dependencies. The Tailwind and Pannellum CDNs enhance the UI/viewer; local CSS and vehicle assets remain available if a CDN is unreachable.
+
+## Vehicle photo integration
+
+- The canonical local photo for vehicle ID `N` is `frontend/assets/vehicles/catalog/vehicle-NNN.webp`, where `NNN` is the zero-padded ID from `001` to `036`. The folder README lists each seeded vehicle and filename.
+- Seeded `vehicles.image_url` values use `/assets/vehicles/catalog/vehicle-NNN.webp`. Fleet cards and vehicle detail pages use this API field, so keep the database ID, filename, and image path aligned.
+- `database/schema.sql` writes the local paths during seed setup. For an existing database, run the catalog folder README's `UPDATE vehicles ...` statement; do not re-import `database/schema.sql` just to update image paths because it drops/recreates the GoSphere tables.
+- The homepage hero automatically cycles through IDs 1–36 in order every 3.5 seconds and wraps back to the first photo. Previous/next arrows are available; the hero does not display a vehicle number or play/pause button. The current photo remains a single hero image; the full per-vehicle photos are shown on catalog cards and detail pages.
+- `vehicle-009.webp` currently uses the same Brezza photo as `vehicle-008.webp` because both seeded records are Maruti Suzuki Brezzas. Replace it with a distinct photo if one is supplied, keeping the filename unchanged.
+- Verification completed locally: all 36 image files exist; all 36 API records have the matching paths; every catalog URL returned HTTP 200; all catalog card images and the vehicle 9 detail image loaded; and the homepage carousel advanced, accepted arrow navigation, and completed a 36-image wraparound. `node --check frontend/js/api.js` and `git diff --check` passed.
 
 ## Windows setup (XAMPP)
 

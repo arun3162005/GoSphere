@@ -64,6 +64,14 @@ FastAPI interactive docs: `/docs`.
 8. For deployment: use TLS and a reverse proxy, rotate seeded passwords, remove demo identities, set secret-managed credentials, restrict upload access, configure backups and retention, and serve the app from a production ASGI process manager.
 9. The Tailwind and Pannellum CDN references require network access for those enhancements. Local styles and images are provided; confirm CDN policy and browser CSP before deployment.
 
+## Vehicle images and homepage carousel
+
+- Keep the stable ID-to-file mapping: vehicle ID `N` uses `frontend/assets/vehicles/catalog/vehicle-NNN.webp`, zero-padded to three digits (`001`–`036`). The catalog folder's README is the model/name mapping guide.
+- The database `vehicles.image_url` path must match `/assets/vehicles/catalog/vehicle-NNN.webp`. Seed SQL sets it automatically; for an already-initialized database, use the `UPDATE vehicles ...` statement in `frontend/assets/vehicles/catalog/README.md`. Do not re-import `database/schema.sql` just to change paths; it drops and recreates the GoSphere tables.
+- Fleet cards and detail pages each display the URL provided by their vehicle API record. The homepage hero separately autoplays through all 36 catalog files in ID order every 3.5 seconds, loops continuously, and has only previous/next arrow controls. Do not add a visible order counter or play/pause control unless explicitly requested.
+- `vehicle-009.webp` is currently a copy of `vehicle-008.webp` because both IDs are Maruti Suzuki Brezza records. Keep the correct filename; replace its image contents only if a distinct photo is supplied.
+- Latest local verification: database has 36 rows with 36 matching image paths; API image URLs return HTTP 200; all 36 catalog cards and vehicle 9 detail image load; browser checks confirmed autoplay, arrow navigation, and wraparound across all 36 photos. The final UI leaves autoplay on with no counter or play/pause control. JavaScript syntax and `git diff --check` pass.
+
 ## Demo walkthrough
 
 - Customer: `arun@gosphere.in` / `Pass@123`

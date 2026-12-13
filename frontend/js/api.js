@@ -39,3 +39,66 @@ function vehicleCardHTML(v) {
   return `<article class="card vehicle-card"><div class="vehicle-img-pad"><img src="${v.image_url||FALLBACK_IMG}" alt="${v.brand} ${v.model_name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"><div class="vehicle-badges"><span class="badge ${v.tier==='luxury'?'badge-luxury':'badge-standard'}">${kind}</span></div><button class="wishlist-heart" aria-label="Save ${v.brand} ${v.model_name}" onclick="toggleWishlist(${v.vehicle_id},this)">&#9825;</button></div><div class="vehicle-body"><div><small>${(v.category||'').replaceAll('_',' ')} &middot; ${v.home_city||''}</small><h3>${v.brand} ${v.model_name}</h3></div><div class="vehicle-specs"><span>${v.seats} seats</span><span>${v.fuel_type}</span><span>${v.transmission}</span><span>${v.free_km_per_day||250} free km/day</span></div><div class="vehicle-tariffs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:11px;color:var(--text-muted)"><span>Daily<br><b>${formatINR(rate)}</b>/day</span><span>Weekly &middot; 10% off<br><b>${formatINR(rate*.9)}</b>/day</span><span>14+ days &middot; 18% off<br><b>${formatINR(rate*.82)}</b>/day</span></div><div class="vehicle-footer"><span class="badge ${v.availability===false?'badge-danger':'badge-pine'} availability-pill">${availability}</span></div><div class="vehicle-footer"><div style="display:flex;gap:8px">${v.supports_360?`<a class="btn btn-outline btn-sm" href="/vehicle-detail.html?id=${v.vehicle_id}#360">360&#176; View</a>`:''}<a href="/vehicle-detail.html?id=${v.vehicle_id}" class="btn btn-primary btn-sm">Reserve Now</a></div></div></div></article>`;
 }
 renderAuthNav();
+
+function initHomeHeroCarousel() {
+  const frame = document.querySelector(".home-hero-image");
+  const image = frame?.querySelector("img");
+  if (!frame || !image) return;
+
+  const imageCount = 36;
+  const imageInterval = 3500;
+  let currentIndex = 0;
+  let requestId = 0;
+
+  const createButton = (text, label) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.setAttribute("aria-label", label);
+    return button;
+  };
+
+  const controls = document.createElement("div");
+  controls.className = "home-hero-controls";
+  controls.setAttribute("aria-label", "Vehicle photo carousel controls");
+  const previousButton = createButton("‹", "Show previous vehicle photo");
+  const nextButton = createButton("›", "Show next vehicle photo");
+  controls.append(previousButton, nextButton);
+  frame.append(controls);
+
+  const showImage = (index) => {
+    currentIndex = (index + imageCount) % imageCount;
+    const vehicleId = currentIndex + 1;
+    const source = `/assets/vehicles/catalog/vehicle-${String(vehicleId).padStart(3, "0")}.webp`;
+    const currentRequestId = ++requestId;
+    const preloadedImage = new Image();
+
+    preloadedImage.onload = () => {
+      if (currentRequestId !== requestId) return;
+      frame.classList.add("is-transitioning");
+      window.setTimeout(() => {
+        if (currentRequestId !== requestId) return;
+        image.src = source;
+        image.alt = `GoSphere fleet vehicle ${vehicleId} of ${imageCount}`;
+        frame.classList.remove("is-transitioning");
+      }, 150);
+    };
+    preloadedImage.onerror = () => {
+      if (currentRequestId === requestId) {
+        console.error(`Unable to load homepage vehicle photo: ${source}`);
+      }
+    };
+    preloadedImage.src = source;
+  };
+
+  previousButton.addEventListener("click", () => showImage(currentIndex - 1));
+  nextButton.addEventListener("click", () => showImage(currentIndex + 1));
+
+  image.src = "/assets/vehicles/catalog/vehicle-001.webp";
+  image.alt = `GoSphere fleet vehicle 1 of ${imageCount}`;
+  window.setInterval(() => {
+    if (document.visibilityState === "visible") showImage(currentIndex + 1);
+  }, imageInterval);
+}
+
+initHomeHeroCarousel();

@@ -207,7 +207,6 @@ UPDATE users SET operator_permit_url='/uploads/kyc/demo-kerala-operator-permit.p
 UPDATE users SET operator_permit_url='/uploads/kyc/demo-royal-operator-permit.pdf',kyc_doc_url='/uploads/kyc/demo-royal-operator-permit.pdf' WHERE user_id=3;
 UPDATE users SET driving_license_url='/uploads/kyc/demo-driving-license.pdf', driving_license_status='pending', govt_id_doc_type='Aadhaar', govt_id_url='/uploads/kyc/demo-government-id.pdf', govt_id_status='pending' WHERE user_id=6;
 UPDATE vehicles SET image_url=CONCAT('/assets/vehicles/catalog/vehicle-',LPAD(vehicle_id,3,'0'),'.webp');
-UPDATE vehicles SET supports_360=TRUE,panorama_url='/assets/panoramas/urbania-cabin.svg',turntable_frames=JSON_ARRAY('/assets/vehicles/5.svg','/assets/vehicles/6.svg','/assets/vehicles/4.svg') WHERE vehicle_id IN (30,31,32);
 UPDATE vehicles SET home_city=CASE MOD(vehicle_id,9) WHEN 0 THEN 'Kochi' WHEN 1 THEN 'Kottayam' WHEN 2 THEN 'Trivandrum' WHEN 3 THEN 'Calicut' WHEN 4 THEN 'Thrissur' WHEN 5 THEN 'Alappuzha' WHEN 6 THEN 'Kannur' WHEN 7 THEN 'Kollam' WHEN 8 THEN 'Coimbatore' END, chauffeur_daily_fee=CASE WHEN tier='luxury' OR category='tourist_bus' THEN 1500.00 ELSE 800.00 END;
 
 INSERT INTO bookings (

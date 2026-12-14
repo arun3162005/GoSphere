@@ -1,5 +1,93 @@
 const API_BASE = "";
 const FALLBACK_IMG = "/assets/vehicles/1.svg";
+const HYUNDAI_CRETA_CUBE_FACES = [
+  "https://imgd.aeplcdn.com/0x0/cw/360/hyundai/1729/16039/interior/d/1.jpg?v=20250926013201&ao=1&q=75",
+  "https://imgd.aeplcdn.com/0x0/cw/360/hyundai/1729/16039/interior/d/2.jpg?v=20250926013201&ao=1&q=75",
+  "https://imgd.aeplcdn.com/0x0/cw/360/hyundai/1729/16039/interior/d/3.jpg?v=20250926013201&ao=1&q=75",
+  "https://imgd.aeplcdn.com/0x0/cw/360/hyundai/1729/16039/interior/d/4.jpg?v=20250926013201&ao=1&q=75",
+  "https://imgd.aeplcdn.com/0x0/cw/360/hyundai/1729/16039/interior/d/5.jpg?v=20250926013201&ao=1&q=75",
+  "https://imgd.aeplcdn.com/0x0/cw/360/hyundai/1729/16039/interior/d/6.jpg?v=20250926013201&ao=1&q=75"
+];
+const VEHICLE_CUBE_MAPS = {
+  1: {
+    title: "Maruti Suzuki Swift",
+    faces: [
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2633/17321/interior/d/1.jpg?v=20250925061034&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2633/17321/interior/d/2.jpg?v=20250925061034&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2633/17321/interior/d/3.jpg?v=20250925061034&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2633/17321/interior/d/4.jpg?v=20250925061034&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2633/17321/interior/d/5.jpg?v=20250925061034&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2633/17321/interior/d/6.jpg?v=20250925061034&ao=1&q=75"
+    ]
+  },
+  5: {
+    title: "Maruti Suzuki Dzire",
+    faces: [
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2743/18023/interior/d/1.jpg?v=20250122121827&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2743/18023/interior/d/2.jpg?v=20250122121827&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2743/18023/interior/d/3.jpg?v=20250122121827&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2743/18023/interior/d/4.jpg?v=20250122121827&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2743/18023/interior/d/5.jpg?v=20250122121827&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2743/18023/interior/d/6.jpg?v=20250122121827&ao=1&q=75"
+    ]
+  },
+  10: {
+    title: "Tata Nexon EV",
+    faces: [
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2503/22019/interior/d/1.jpg?v=20241118050941&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2503/22019/interior/d/2.jpg?v=20241118050941&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2503/22019/interior/d/3.jpg?v=20241118050941&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2503/22019/interior/d/4.jpg?v=20241118050941&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2503/22019/interior/d/5.jpg?v=20241118050941&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2503/22019/interior/d/6.jpg?v=20241118050941&ao=1&q=75"
+    ]
+  },
+  11: {
+    title: "Hyundai Creta Petrol Manual",
+    faces: HYUNDAI_CRETA_CUBE_FACES
+  },
+  12: {
+    title: "Hyundai Creta Diesel Manual",
+    faces: HYUNDAI_CRETA_CUBE_FACES
+  },
+  13: {
+    title: "Hyundai Creta Petrol Automatic",
+    faces: HYUNDAI_CRETA_CUBE_FACES
+  },
+  16: {
+    title: "Maruti Suzuki e Vitara",
+    faces: [
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2247/19343/interior/d/1.jpg?v=20261124044118&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2247/19343/interior/d/2.jpg?v=20261124044118&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2247/19343/interior/d/3.jpg?v=20261124044118&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2247/19343/interior/d/4.jpg?v=20261124044118&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2247/19343/interior/d/5.jpg?v=20261124044118&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/marutisuzuki/2247/19343/interior/d/6.jpg?v=20261124044118&ao=1&q=75"
+    ]
+  },
+  17: {
+    title: "Tata Sierra EV",
+    faces: [
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2255/24568/interior/d/1.jpg?v=20261126102444&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2255/24568/interior/d/2.jpg?v=20261126102444&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2255/24568/interior/d/3.jpg?v=20261126102444&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2255/24568/interior/d/4.jpg?v=20261126102444&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2255/24568/interior/d/5.jpg?v=20261126102444&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2255/24568/interior/d/6.jpg?v=20261126102444&ao=1&q=75"
+    ]
+  },
+  36: {
+    title: "Toyota Fortuner Legender",
+    faces: [
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/1.jpg?v=20220601053147&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/2.jpg?v=20220601053147&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/3.jpg?v=20220601053147&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/4.jpg?v=20220601053147&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/5.jpg?v=20220601053147&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/6.jpg?v=20220601053147&ao=1&q=75"
+    ]
+  }
+};
 function formatINR(amount) { return "₹" + Number(amount || 0).toLocaleString("en-IN", {maximumFractionDigits: 0}); }
 function getToken() { return localStorage.getItem("gosphere_token"); }
 function getUser() { try { return JSON.parse(localStorage.getItem("gosphere_user") || "null"); } catch { return null; } }
@@ -21,6 +109,11 @@ function renderAuthNav() {
   const user = getUser(); btn.textContent = user ? `${user.full_name.split(" ")[0]} · Dashboard` : "Sign in / Create account";
   btn.onclick = () => user ? location.assign(getDashboardUrl(user)) : openAuthModal();
 }
+function has360Media(vehicle) {
+  const vehicleId = Number(vehicle.vehicle_id);
+  if ([30, 31, 32].includes(vehicleId)) return false;
+  return Boolean(vehicle.supports_360) || Object.prototype.hasOwnProperty.call(VEHICLE_CUBE_MAPS, vehicleId);
+}
 function openAuthModal(mode="login") {
   let modal = document.getElementById("gosphere-auth-modal");
   if (!modal) { modal=document.createElement("div"); modal.id="gosphere-auth-modal"; modal.className="modal-backdrop"; document.body.append(modal); }
@@ -36,7 +129,7 @@ async function toggleWishlist(id,button) {
 function vehicleCardHTML(v) {
   const rate=Number(v.daily_rate||0),kind=v.category==='tourist_bus'?'Operator Coach':(v.tier||'Standard');
   const availability=v.availability===true?'Available for selected dates':v.availability===false?'Unavailable for selected dates':'Select dates to check availability';
-  return `<article class="card vehicle-card"><div class="vehicle-img-pad"><img src="${v.image_url||FALLBACK_IMG}" alt="${v.brand} ${v.model_name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"><div class="vehicle-badges"><span class="badge ${v.tier==='luxury'?'badge-luxury':'badge-standard'}">${kind}</span></div><button class="wishlist-heart" aria-label="Save ${v.brand} ${v.model_name}" onclick="toggleWishlist(${v.vehicle_id},this)">&#9825;</button></div><div class="vehicle-body"><div><small>${(v.category||'').replaceAll('_',' ')} &middot; ${v.home_city||''}</small><h3>${v.brand} ${v.model_name}</h3></div><div class="vehicle-specs"><span>${v.seats} seats</span><span>${v.fuel_type}</span><span>${v.transmission}</span><span>${v.free_km_per_day||250} free km/day</span></div><div class="vehicle-tariffs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:11px;color:var(--text-muted)"><span>Daily<br><b>${formatINR(rate)}</b>/day</span><span>Weekly &middot; 10% off<br><b>${formatINR(rate*.9)}</b>/day</span><span>14+ days &middot; 18% off<br><b>${formatINR(rate*.82)}</b>/day</span></div><div class="vehicle-footer"><span class="badge ${v.availability===false?'badge-danger':'badge-pine'} availability-pill">${availability}</span></div><div class="vehicle-footer"><div style="display:flex;gap:8px">${v.supports_360?`<a class="btn btn-outline btn-sm" href="/vehicle-detail.html?id=${v.vehicle_id}#360">360&#176; View</a>`:''}<a href="/vehicle-detail.html?id=${v.vehicle_id}" class="btn btn-primary btn-sm">Reserve Now</a></div></div></div></article>`;
+  return `<article class="card vehicle-card"><div class="vehicle-img-pad"><img src="${v.image_url||FALLBACK_IMG}" alt="${v.brand} ${v.model_name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"><div class="vehicle-badges"><span class="badge ${v.tier==='luxury'?'badge-luxury':'badge-standard'}">${kind}</span></div><button class="wishlist-heart" aria-label="Save ${v.brand} ${v.model_name}" onclick="toggleWishlist(${v.vehicle_id},this)">&#9825;</button></div><div class="vehicle-body"><div><small>${(v.category||'').replaceAll('_',' ')} &middot; ${v.home_city||''}</small><h3>${v.brand} ${v.model_name}</h3></div><div class="vehicle-specs"><span>${v.seats} seats</span><span>${v.fuel_type}</span><span>${v.transmission}</span><span>${v.free_km_per_day||250} free km/day</span></div><div class="vehicle-tariffs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:11px;color:var(--text-muted)"><span>Daily<br><b>${formatINR(rate)}</b>/day</span><span>Weekly &middot; 10% off<br><b>${formatINR(rate*.9)}</b>/day</span><span>14+ days &middot; 18% off<br><b>${formatINR(rate*.82)}</b>/day</span></div><div class="vehicle-footer"><span class="badge ${v.availability===false?'badge-danger':'badge-pine'} availability-pill">${availability}</span></div><div class="vehicle-footer"><div style="display:flex;gap:8px">${has360Media(v)?`<a class="btn btn-outline btn-sm" href="/vehicle-detail.html?id=${v.vehicle_id}#360">360&#176; View</a>`:''}<a href="/vehicle-detail.html?id=${v.vehicle_id}" class="btn btn-primary btn-sm">Reserve Now</a></div></div></div></article>`;
 }
 renderAuthNav();
 

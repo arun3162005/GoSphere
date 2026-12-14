@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Toyota Fortuner Legender 360° View | GoSphere Fleet</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://imgd.aeplcdn.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17211d;
+      background: #f6f7f4;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --green: #1b4332;
+      --muted: #64716b;
+      --border: #e2e8e3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; min-width: 320px; }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-size: 16px;
+    }
+
+    .fleet-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .heading { margin-bottom: 20px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 36px);
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .viewer-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 16px 42px rgba(28, 44, 35, .09), 0 2px 8px rgba(28, 44, 35, .04);
+    }
+
+    .viewer-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #edf0ed;
+    }
+
+    .viewer-heading strong { font-size: 14px; }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border: 1px solid #dcebe1;
+      border-radius: 999px;
+      background: #f3faf5;
+      color: #286341;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38985c;
+    }
+
+    .viewer-wrap {
+      position: relative;
+      min-height: 360px;
+      aspect-ratio: 16 / 9;
+      background: #e9ece9;
+    }
+
+    #viewer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .viewer-message {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 12px;
+      padding: 24px;
+      background: #f4f6f3;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .viewer-message[hidden] { display: none; }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid #d9e3dc;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    .viewer-message.is-error { color: #8d2929; }
+    .viewer-message.is-error .spinner { display: none; }
+
+    .viewer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hint { display: flex; align-items: center; gap: 8px; }
+
+    .hint-icon {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 8px;
+      background: #f0f4f1;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 640px) {
+      .page { width: min(100% - 24px, 1120px); padding-top: 18px; }
+      .topbar { margin-bottom: 28px; }
+      .fleet-label { font-size: 12px; }
+      .viewer-card { border-radius: 15px; }
+      .viewer-heading { min-height: 56px; padding: 12px 14px; }
+      .viewer-wrap { min-height: 340px; aspect-ratio: 4 / 5; }
+      .viewer-footer { align-items: flex-start; padding: 12px 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="GoSphere Fleet home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        GoSphere Fleet
+      </a>
+      <span class="fleet-label">Vehicle preview</span>
+    </header>
+
+    <section aria-labelledby="page-title">
+      <div class="heading">
+        <p class="eyebrow">Toyota · Fortuner Legender</p>
+        <h1 id="page-title">Explore the Fortuner cabin</h1>
+        <p class="subtitle">Look around the Fortuner Legender interior in an immersive 360° view.</p>
+      </div>
+
+      <article class="viewer-card" aria-label="Vehicle interior panorama">
+        <div class="viewer-heading">
+          <strong>Fortuner Legender · Cabin 360° view</strong>
+          <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Interactive</span>
+        </div>
+        <div class="viewer-wrap">
+          <div id="viewer" role="region" aria-label="Interactive 360-degree vehicle cabin viewer"></div>
+          <div id="viewer-message" class="viewer-message" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="message-text">Loading the cabin view…</span>
+          </div>
+        </div>
+        <footer class="viewer-footer">
+          <span class="hint"><span class="hint-icon" aria-hidden="true">↔</span>Drag to look around</span>
+          <span>Scroll or use controls to zoom</span>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var message = document.getElementById("viewer-message");
+      var messageText = document.getElementById("message-text");
+
+      function showError(text) {
+        message.classList.add("is-error");
+        message.setAttribute("role", "alert");
+        messageText.textContent = text;
+        message.hidden = false;
+      }
+
+      function initializeViewer() {
+        if (!window.pannellum) {
+          showError("The panorama viewer could not be loaded. Please refresh to try again.");
+          return;
+        }
+
+        try {
+          var viewer = window.pannellum.viewer("viewer", {
+            type: "cubemap",
+            cubeMap: [
+              "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/1.jpg?v=20220601053147&ao=1&q=75",
+              "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/2.jpg?v=20220601053147&ao=1&q=75",
+              "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/3.jpg?v=20220601053147&ao=1&q=75",
+              "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/4.jpg?v=20220601053147&ao=1&q=75",
+              "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/5.jpg?v=20220601053147&ao=1&q=75",
+              "https://imgd.aeplcdn.com/1875x1875/cw/360/toyota/1309/7725/interior/d/6.jpg?v=20220601053147&ao=1&q=75"
+            ],
+            autoLoad: true,
+            showControls: true,
+            crossOrigin: "anonymous",
+            yaw: 0,
+            pitch: -5,
+            hfov: 100,
+            minHfov: 60,
+            maxHfov: 120
+          });
+
+          viewer.on("load", function () {
+            message.hidden = true;
+          });
+          viewer.on("error", function () {
+            showError("The cabin images could not be loaded. Check your connection and try again.");
+          });
+        } catch (error) {
+          showError("The cabin view could not be started. Please refresh to try again.");
+          console.error("Unable to initialize the cabin panorama:", error);
+        }
+      }
+
+      var script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js";
+      script.onload = initializeViewer;
+      script.onerror = function () {
+        showError("The panorama viewer could not be loaded. Please refresh to try again.");
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

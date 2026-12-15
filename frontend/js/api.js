@@ -76,6 +76,28 @@ const VEHICLE_CUBE_MAPS = {
       "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2255/24568/interior/d/6.jpg?v=20261126102444&ao=1&q=75"
     ]
   },
+  18: {
+    title: "Tata Harrier Diesel Manual",
+    faces: [
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/1.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/2.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/3.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/4.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/5.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/6.jpg?v=20241224101615&ao=1&q=75"
+    ]
+  },
+  19: {
+    title: "Tata Harrier Diesel Automatic",
+    faces: [
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/1.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/2.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/3.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/4.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/5.jpg?v=20241224101615&ao=1&q=75",
+      "https://imgd.aeplcdn.com/1875x1875/cw/360/tata/2241/21450/interior/d/6.jpg?v=20241224101615&ao=1&q=75"
+    ]
+  },
   36: {
     title: "Toyota Fortuner Legender",
     faces: [
